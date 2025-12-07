@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Scan Report</title>
+    <style>
+      body { font-family: Arial, sans-serif; font-size: 12px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <h1>Scan Report - {{ scan.name or ('Scan #' ~ scan.id) }}</h1>
+    <p>Target: {{ scan.target }}</p>
+    <p>Profile: {{ scan.profile }}</p>
+    <h2>Findings</h2>
+    <table>
+      <thead>
+        <tr><th>Host</th><th>Port</th><th>Service</th><th>Severity</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        {% for f in findings %}
+        <tr>
+          <td>{{ f.host }}</td>
+          <td>{{ f.port }}</td>
+          <td>{{ f.service }}</td>
+          <td>{{ f.severity }}</td>
+          <td>{{ f.detail }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

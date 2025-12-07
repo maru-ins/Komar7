@@ -1,0 +1,15 @@
+pyjwt
+requests
+fastapi==0.95.2
+uvicorn[standard]==0.22.0
+SQLAlchemy==2.0.29
+psycopg2-binary==2.9.6
+python-jose==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+pydantic==1.10.12
+python3-nmap==1.6.0
+redis==4.5.5
+weasyprint==57.1
+Jinja2==3.1.2
+python-dotenv==1.0.0

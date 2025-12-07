@@ -1,0 +1,153 @@
+# version: "3.8"
+# services:
+#   db:
+#     image: postgres:15
+#     environment:
+#       POSTGRES_USER: komar
+#       POSTGRES_PASSWORD: komarpass
+#       POSTGRES_DB: komar7
+#     volumes:
+#       - db-data:/var/lib/postgresql/data
+#     ports:
+#       - "5432:5432"
+
+#   backend:
+#     build:
+#       context: ./backend
+#     volumes:
+#       - ./backend/app:/app
+#     depends_on:
+#       - db
+#     ports:
+#       - "8000:8000"
+#     environment:
+#       - DATABASE_URL=postgresql://komar:komarpass@db:5432/komar7
+#       - JWT_SECRET=change_this_secret
+
+#   worker:
+#     build:
+#       context: ./worker
+#     volumes:
+#       - ./backend/app:/worker/app
+#       - ./worker:/worker
+#     depends_on:
+#       - db
+#     environment:
+#       - DATABASE_URL=postgresql://komar:komarpass@db:5432/komar7
+#     command: ["python", "worker.py"]
+
+# volumes:
+#   db-data:
+
+# version: "3.8"
+
+# services:
+#   db:
+#     image: postgres:15
+#     container_name: komar7-db
+#     environment:
+#       POSTGRES_USER: komar
+#       POSTGRES_PASSWORD: komarpass
+#       POSTGRES_DB: komar7
+#     volumes:
+#       - db-data:/var/lib/postgresql/data
+#     ports:
+#       - "5432:5432"
+
+
+#   frontend:
+#     build:
+#       context: ./frontend
+#       dockerfile: Dockerfile
+#     container_name: komar7-frontend
+#     ports:
+#       - "3000:80"
+#     depends_on:
+#       - backend
+#     environment:
+#       - VITE_API_URL=http://localhost:8000
+
+#   backend:
+#     build:
+#       context: ./backend
+#     container_name: komar7-backend
+#     volumes:
+#       - ./backend/app:/app
+#     depends_on:
+#       - db
+#     ports:
+#       - "8000:8000"
+#     environment:
+#       DATABASE_URL: postgresql://komar:komarpass@db:5432/komar7
+#       JWT_SECRET: change_this_secret
+
+#   worker:
+#     build:
+#       context: ./worker
+#     container_name: komar7-worker
+#     volumes:
+#       - ./worker:/worker
+#     depends_on:
+#       - db
+#     environment:
+#       DATABASE_URL: postgresql://komar:komarpass@db:5432/komar7
+#     command: ["python", "worker.py"]
+
+# volumes:
+#   db-data:
+
+
+
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    container_name: komar7-db
+    environment:
+      POSTGRES_USER: komar
+      POSTGRES_PASSWORD: komarpass
+      POSTGRES_DB: komar7
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: komar7-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://komar:komarpass@db:5432/komar7
+      JWT_SECRET: change_this_secret
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: komar7-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://backend:8000
+
+  worker:
+    build:
+      context: ./worker
+    container_name: komar7-worker
+    volumes:
+      - ./worker:/worker
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://komar:komarpass@db:5432/komar7
+    command: ["python", "worker.py"]
+
+volumes:
+  db-data:

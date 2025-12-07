@@ -1,0 +1,5 @@
+python3-nmap==1.6.0
+SQLAlchemy==2.0.29
+psycopg2-binary
+requests
+python-dotenv
